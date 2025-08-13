@@ -7,7 +7,7 @@ const cookieParser = require("cookie-parser");
 app.use(cookieParser());
 app.set('view engine', 'ejs');
 app.use(express.static('uploads'));
-app.use(express.static(path.join(__dirname, 'src','public')));
+app.use(express.static(path.join(__dirname, 'src', 'public')));
 app.set('views', path.join(__dirname, 'src', 'view'));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
@@ -28,7 +28,7 @@ app.use(`${API_PREFIX}/admin`, adminRoutes);
 const publicUser = require('./src/router/visitor.routes');
 app.use(`${API_PREFIX}/public`, publicUser);
 app.listen(port, () => {
-    console.log(`app listening on port http://localhost:${port}/api/v1/public/homepage`)
+  console.log(`app listening on port http://localhost:${port}/api/v1/public/homepage`)
 })
 app.use((req, res) => {
   res.status(404).render('auth/404', { title: '404 - الصفحة غير موجودة' });
