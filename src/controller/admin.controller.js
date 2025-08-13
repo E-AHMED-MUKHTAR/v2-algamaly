@@ -214,6 +214,7 @@ const edit = AsyncHandler(async (req, res) => {
             direction: sub.direction,
             phoneNumber: sub.phoneNumber,
             notes: sub.notes,
+            status: sub.status,
             createdAt: sub.createdAt,
         }))
     );
