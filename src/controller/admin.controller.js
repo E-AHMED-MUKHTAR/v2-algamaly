@@ -4,12 +4,11 @@ const moment = require('moment');
 const traveler = require("../model/client")
 const allTraveler = require("../model/introducer")
 const Notification = require('../model/Notification.model');
-const Visitor = require('../model/visitor.model');
-const { getFlights } = require('../service/flightService');
-
+const connectDB = require("../config/dataBaseConnection");
 const { getDashboardStats } = require("../service/dashboardStats");
-const mongoose = require('mongoose');
+
 const adminDashboard = AsyncHandler(async (req, res) => {
+    await connectDB();
     const slug = req.params.userName;
     const user = await UserDB.findOne({ slug: slug });
     const stats = await getDashboardStats();
@@ -20,6 +19,7 @@ const adminDashboard = AsyncHandler(async (req, res) => {
     });
 })
 const searchTable = AsyncHandler(async (req, res) => {
+    await connectDB();
     const slug = req.params.userName;
     const user = await UserDB.findOne({ slug: slug });
     const dataArray = await traveler.find({});
@@ -27,6 +27,7 @@ const searchTable = AsyncHandler(async (req, res) => {
     res.status(200).render("admin/search-table", { title: `Welcome ${user.userName}`, user, data })
 })
 const travelerDetails = AsyncHandler(async (req, res) => {
+    await connectDB();
     const slug = req.params.userName;
     const user = await UserDB.findOne({ slug: slug });
     const dataArray = await allTraveler.find({});
@@ -34,12 +35,14 @@ const travelerDetails = AsyncHandler(async (req, res) => {
     res.status(200).render("admin/traveler-search-table", { title: `Welcome ${user.userName}`, user, data, moment })
 })
 const addTraveler = AsyncHandler(async (req, res) => {
+    await connectDB();
     const slug = req.params.userName;
     const user = await UserDB.findOne({ slug: slug });
     res.status(200).render("admin/add-traveler", { title: `Welcome ${user.userName}`, user })
 })
 const traveldetails = AsyncHandler(async (req, res) => {
     try {
+        await connectDB();
         var regex = new RegExp(req.query["term"], 'i');
         var applicant = traveler.find({ travel_details: regex }, { 'travel_details': 1 }).limit(6);
         var data = await applicant.exec();
@@ -59,6 +62,7 @@ const traveldetails = AsyncHandler(async (req, res) => {
 });
 const name_suggest = AsyncHandler(async (req, res) => {
     try {
+        await connectDB();
         const regex = new RegExp(req.query["term"], 'i');
         const data = await allTraveler.find(
             { name: regex },
@@ -84,8 +88,10 @@ const name_suggest = AsyncHandler(async (req, res) => {
     }
 });
 const adding = AsyncHandler(async (req, res) => {
+
     const { travel_details, name, passportId, directorName, direction, status, phoneNumber, notes } = req.body;
     try {
+        await connectDB();
         let subscriber = await traveler.findOne({ travel_details });
         if (!subscriber) {
             subscriber = new traveler({ travel_details, subscriptions: [] });
@@ -115,6 +121,7 @@ const adding = AsyncHandler(async (req, res) => {
     }
 })
 const addingIntroducer = AsyncHandler(async (req, res) => {
+    await connectDB();
     const slug = req.params.userName;
     const user = await UserDB.findOne({ slug: slug });
     res.status(200).render("admin/add-introducer", { title: `Welcome ${user.userName}`, user })
@@ -122,6 +129,7 @@ const addingIntroducer = AsyncHandler(async (req, res) => {
 const addIntroducer = AsyncHandler(async (req, res) => {
     const { name, directorName, direction, status, phoneNumber, notes } = req.body;
     try {
+        await connectDB();
         let introducer = await allTraveler.findOne({ name });
         if (!introducer) {
             introducer = new allTraveler({ name, subscriptions: [] });
@@ -151,6 +159,7 @@ const addIntroducer = AsyncHandler(async (req, res) => {
 });
 const getNotifications = AsyncHandler(async (req, res) => {
     try {
+        await connectDB();
         const notifications = await Notification.find({ isRead: false }) // الغير مقروءة فقط
             .sort({ createdAt: -1 })
             .limit(10);
@@ -165,16 +174,19 @@ const getNotifications = AsyncHandler(async (req, res) => {
     }
 });
 const markAsRead = AsyncHandler(async (req, res) => {
+    await connectDB();
     await Notification.findByIdAndUpdate(req.params.id, { isRead: true });
     res.redirect('/api/v1/admin/edit/admin/#messages');
 });
 const DeleteMessage = AsyncHandler(async (req, res) => {
+    await connectDB();
     await Notification.findByIdAndDelete(req.params.id);
     res.redirect('/api/v1/admin/edit/admin/#messages');
 });
 
 const logout = AsyncHandler(async (req, res) => {
     try {
+        await connectDB();
         res.clearCookie("access_token");
         res.redirect('/api/v1/public/homepage');
     } catch (err) {
@@ -184,6 +196,7 @@ const logout = AsyncHandler(async (req, res) => {
 });
 
 const edit = AsyncHandler(async (req, res) => {
+    await connectDB();
     const slug = req.params.userName;
     const user = await UserDB.findOne({ slug: slug });
     const stats = await getDashboardStats();
@@ -237,6 +250,7 @@ var flights = [];
 })
 
 const DeleteTraveler = AsyncHandler(async (req, res) => {
+    await connectDB();
     await traveler.findOneAndUpdate(
         { 'subscriptions._id': req.params.id },
         { $pull: { subscriptions: { _id: req.params.id } } }
@@ -245,6 +259,7 @@ const DeleteTraveler = AsyncHandler(async (req, res) => {
 });
 
 const DeleteIntroducer = AsyncHandler(async (req, res) => {
+    await connectDB();
     await allTraveler.findOneAndUpdate(
         { 'subscriptions._id': req.params.id },
         { $pull: { subscriptions: { _id: req.params.id } } }
@@ -254,6 +269,7 @@ const DeleteIntroducer = AsyncHandler(async (req, res) => {
 
 const updateTravelerDetails = AsyncHandler(async (req, res) => {
     try {
+        await connectDB();
         await traveler.updateOne(
             { _id: req.params.id, "subscriptions._id": req.params.subId },
             {
@@ -278,6 +294,7 @@ const updateTravelerDetails = AsyncHandler(async (req, res) => {
 });
 const updateIntroducerDetails = AsyncHandler(async (req, res) => {
     try {
+        await connectDB();
         await allTraveler.updateOne(
             { _id: req.params.id, "subscriptions._id": req.params.subId },
             {
@@ -299,38 +316,6 @@ const updateIntroducerDetails = AsyncHandler(async (req, res) => {
     }
 });
 
-// const searchFlight = AsyncHandler(async (req, res) => {
-//     const { departure, arrival, date } = req.query;
-//     try {
-//         const flights = await getFlights(departure, arrival, date);
-//            if (!flights || flights.length === 0) {
-//             console.log("لا توجد رحلات");
-//         } else {
-//             // نطبع كل رحلة في الكونسل
-//             flights.forEach((flight, index) => {
-//                 console.log(`رحلة ${index + 1}:`);
-//                 console.log("اسم الرحلة:", flight.name);
-//                 console.log("الوجهة:", flight.destination);
-//                 console.log("تاريخ البداية:", flight.startDate);
-//                 console.log("تاريخ النهاية:", flight.endDate);
-//                 console.log("وقت المغادرة:", flight.departureTime);
-//                 console.log("وقت الوصول:", flight.arrivalTime);
-//                 console.log("السعر:", flight.price);
-//                 console.log("عدد المقاعد:", flight.bookedSeats, "/", flight.totalSeats);
-//                 console.log("الحالة:", flight.active ? "نشطة" : "ملغاة");
-//                 console.log("----------------------------");
-//             });
-//         }
-
-      
-//         res.json({ flights }); 
-//     } catch (err) {
-//         res.status(500).json({ error: 'خطأ في جلب بيانات الرحلات: ' + err.message });
-//     }
-// });
-
-
-
 module.exports = {
     adminDashboard,
     searchTable,
@@ -349,6 +334,5 @@ module.exports = {
     DeleteTraveler,
     updateTravelerDetails,
     DeleteIntroducer,
-    updateIntroducerDetails,
-    // searchFlight
+    updateIntroducerDetails
 };
