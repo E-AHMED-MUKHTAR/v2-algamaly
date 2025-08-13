@@ -5,11 +5,13 @@ const { hashPassword, comparePassword } = require("../util/hash")
 const jwtService = require('../service/jwtService');
 const UAParser = require("ua-parser-js");
 const requestIp = require("request-ip");
+const connectDB = require("../config/dataBaseConnection");
 const loginPage = AsyncHandler(async (req, res) => {
   res.status(200).render("auth/login", { title: "تسجيل الدخول - الجملى تراڤيل" })
 })
 const checkUser = AsyncHandler(async (req, res) => {
   try {
+    await connectDB();
     const { username, password, deviceData } = req.body;
 
     if (!username || !password) {
@@ -40,11 +42,6 @@ const checkUser = AsyncHandler(async (req, res) => {
       browser: `${ua.browser.name || "unknown"} ${ua.browser.version || ""}`,
       os: `${ua.os.name || "unknown"} ${ua.os.version || ""}`,
       device: ua.device.model || "unknown",
-      deviceType: ua.device.type || "unknown",
-      language: deviceData?.language || req.headers["accept-language"] || "unknown",
-      screenSize: deviceData?.screenSize || "unknown",
-      timezone: deviceData?.timezone || "unknown",
-      userAgent: req.headers["user-agent"] || "",
       lastLogin: new Date()
     };
     await UserDB.updateOne(
@@ -85,6 +82,7 @@ const checkUser = AsyncHandler(async (req, res) => {
 });
 const checkEmail = AsyncHandler(async (req, res) => {
   try {
+    await connectDB();
     const { email } = req.body;
     if (!email) {
       return res.status(400).json({
@@ -126,6 +124,7 @@ const checkEmail = AsyncHandler(async (req, res) => {
 })
 const newApplication = AsyncHandler(async (req, res) => {
   try {
+    await connectDB();
     const { fullName, email, phone, message , subject } = req.body;
     if (!fullName || !email || !phone || !message || !subject ) {
       return res.status(400).json({

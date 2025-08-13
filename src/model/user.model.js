@@ -43,11 +43,6 @@ const UserSchema = new mongoose.Schema({
         browser: String,
         os: String,
         device: String,
-        deviceType: String,
-        language: String,
-        screenSize: String,
-        timezone: String,
-        userAgent: String,
         lastLogin: Date
     }
 }, {timestamps: true });

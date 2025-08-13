@@ -3,9 +3,10 @@ const Visitor = require('../model/visitor.model');
 const geoip = require('geoip-lite');
 const useragent = require('useragent');
 const requestIp = require('request-ip');
-
+const connectDB = require("../config/dataBaseConnection");
 const homepage = AsyncHandler(async (req, res) => {
   try {
+    await connectDB();
     const ip = requestIp.getClientIp(req) || req.headers['x-forwarded-for'] || req.connection.remoteAddress;
     const geo = geoip.lookup(ip) || {};
     const agent = useragent.parse(req.headers['user-agent']);
@@ -58,6 +59,7 @@ const services =AsyncHandler( async (req, res) => {
 
 const trackSession = AsyncHandler ( async (req , res) => {
       try {
+        await connectDB();
     const ip = requestIp.getClientIp(req) || req.headers['x-forwarded-for'] || req.connection.remoteAddress;
     const { duration } = req.body;
 
