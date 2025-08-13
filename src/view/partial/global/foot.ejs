@@ -1,0 +1,90 @@
+<script>
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('subscriper').value;
+        const submitBtn = document.getElementById('submitBtn');
+        const loading = document.getElementById('loading');
+        if (!email) {
+            showModal('error', 'يرجى إدخال البريد الإلكتروني');
+            return;
+        }
+        submitBtn.disabled = true;
+        loading.style.display = 'block';
+        try {
+            const response2 = await fetch('/api/v1/auth/check-email', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email })
+            });
+            const data = await response2.json();
+            if (data.success) {
+                showModal('success', 'تم التحقق بنجاح!', 'تم التحقق من البريد الإلكتروني بنجاح. سوف تتلقى الرسائل قريباً.');
+            } else {
+                showModal('error', data.message);
+            }
+        } catch (error) {
+            showModal('error', 'حدث خطأ في الشبكة. يرجى المحاولة مرة أخرى.');
+        } finally {
+            submitBtn.disabled = false;
+            loading.style.display = 'none';
+        }
+    });
+    const modal = document.getElementById('responseModal');
+    const closeBtn = document.querySelector('.close');
+    const modalBtn = document.getElementById('modalBtn');
+    function showModal(type, title, message) {
+        const icon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+        if (type === 'success') {
+            icon.textContent = 'عملية ناجحة';
+            icon.className = 'modal-icon success-icon';
+        } else if (type === 'error') {
+            icon.textContent = 'خطأ';
+            icon.className = 'modal-icon error-icon';
+        } else {
+            icon.textContent = 'ℹ';
+            icon.className = 'modal-icon info-icon';
+        }
+        modal.style.display = 'block';
+    }
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+    closeBtn.onclick = closeModal;
+    modalBtn.onclick = closeModal;
+    window.onclick = (event) => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+        const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+        let currentPage = window.location.pathname.split("/").pop();
+        navLinks.forEach(link => {
+            let linkPage = link.getAttribute("href").split("/").pop();
+            if (linkPage === currentPage) {
+                navLinks.forEach(l => l.classList.remove("active"));
+                link.classList.add("active");
+            }
+        });
+    });
+
+
+    // سجل مدة الجلسة
+    let startTime = Date.now();
+
+window.addEventListener("beforeunload", function () {
+    let endTime = Date.now();
+    let duration = Math.floor((endTime - startTime) / 1000);
+
+    const data = JSON.stringify({ duration });
+    const blob = new Blob([data], { type: 'application/json' });
+
+    navigator.sendBeacon("/track-session", blob);
+});
+</script>

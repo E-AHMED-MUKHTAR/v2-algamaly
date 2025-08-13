@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<%- include("../partial/global/head.ejs")%>
+
+    <body>
+        <div class="container-xxl bg-white p-0">
+            <div id="spinner"
+                class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+                <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="sr-only">جاري التحميل...</span>
+                </div>
+            </div>
+            <%- include("../partial/global/nav.ejs")%>
+                <section class="hero-section">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 hero-content">
+                                <h1 class="display-4 fw-bold mb-4">اكتشف العالم مع <span class="text-warning">الجملى
+                                        تراڤيل</span></h1>
+                                <p class="lead mb-4">نقدم لكم رحلات مخصصة تتناسب مع احتياجاتكم الشخصية لضمان تجربة فريدة
+                                    ومميزة
+                                </p>
+                                <div class="d-flex gap-3">
+                                    <a href="/api/v1/public/services" class="btn btn-warning btn-lg">استكشف خدماتنا</a>
+                                    <a href="/api/v1/public/contact" class="btn btn-outline-light btn-lg">تواصل معنا</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-5">
+                    <div class="container">
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold mb-3">خدماتنا المتميزة</h2>
+                            <p class="text-muted">حجز تذاكر طيران إلى كافة الوجهات العالمية بأسعار تنافسية</p>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-lg-3 col-md-6">
+                                <div class="service-card">
+                                    <img src="/img/q.jpg" alt="قطر">
+                                    <h6>قطر</h6>
+                                    <p class="text-muted">رحلات إلى الدوحة</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="service-card">
+                                    <img src="/img/s.jpg" alt="السعودية">
+                                    <h6>السعودية</h6>
+                                    <p class="text-muted">حج وعمرة</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="service-card">
+                                    <img src="/img/to.jpg" alt="عمان">
+                                    <h6>عمان</h6>
+                                    <p class="text-muted">سياحة في مسقط</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="service-card">
+                                    <img src="/img/j.jpg" alt="الأردن">
+                                    <h6>الأردن</h6>
+                                    <p class="text-muted">زيارة البتراء</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="service-card">
+                                    <img src="/img/e.jpg" alt="الإمارات">
+                                    <h6>الإمارات</h6>
+                                    <p class="text-muted">دبي وأبو ظبي</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="service-card">
+                                    <img src="/img/kiw.jpg" alt="الكويت">
+                                    <h6>الكويت</h6>
+                                    <p class="text-muted">زيارة الكويت</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="service-card">
+                                    <img src="/img/moro.jpg" alt="المغرب">
+                                    <h6>المغرب</h6>
+                                    <p class="text-muted">فاس ومراكش</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="service-card">
+                                    <img src="/img/turkeya.jpg" alt="تركيا">
+                                    <h6>تركيا</h6>
+                                    <p class="text-muted">إسطنبول وأنطاليا</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="about-section">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6">
+                                <img src="/img/snapedit_1723081495665.png" alt="الجملى تراڤيل"
+                                    class="img-fluid rounded-3">
+                            </div>
+                            <div class="col-lg-6">
+                                <h2 class="fw-bold mb-4">الجملى تراڤيل</h2>
+                                <p class="lead mb-4">وكالة سفر متميزة تقدم خدمات شاملة لجميع احتياجاتكم السياحية</p>
+
+                                <div class="feature-item">
+                                    <i class="fas fa-kaaba"></i>
+                                    <span>حج وعمرة</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-passport"></i>
+                                    <span>تأشيرات حرة</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-plane"></i>
+                                    <span>حجز تذاكر طيران</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-map-marked-alt"></i>
+                                    <span>سياحة داخلية</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-globe-americas"></i>
+                                    <span>سياحة خارجية</span>
+                                </div>
+                                <a href="/api/v1/public/services" class="btn btn-primary mt-4">اعرف المزيد</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <%- include("../partial/global/footer.ejs")%>
+        </div>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/main.js"></script>
+        <%- include("../partial/global/foot.ejs")%>
+    </body>
+
+</html>

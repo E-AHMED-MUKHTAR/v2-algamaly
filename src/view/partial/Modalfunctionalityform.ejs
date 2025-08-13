@@ -1,0 +1,40 @@
+<script>   
+const modal = document.getElementById('responseModal');
+    const closeBtn = document.querySelector('.close');
+    const modalBtn = document.getElementById('modalBtn');
+    const form = document.getElementById('addTravelerForm');
+    const form2 = document.getElementById('addIntroducerForm');
+
+    function showModal(type, title, message) {
+        const icon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+        if (type === 'success') {
+            icon.textContent = 'ناجح';
+            icon.className = 'modal-icon success-icon';
+        } else if (type === 'error') {
+            icon.textContent = 'خطأ';
+            icon.className = 'modal-icon error-icon';
+        } else {
+            icon.textContent = 'ℹ';
+            icon.className = 'modal-icon info-icon';
+        }
+        modal.style.display = 'block';
+    }
+    function closeModal() {
+        modal.style.display = 'none';
+        if (form2) {
+            form2.reset();
+        }
+        form.reset();
+       
+    }
+    closeBtn.onclick = closeModal;
+    modalBtn.onclick = closeModal;
+    window.onclick = (event) => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    }</script>

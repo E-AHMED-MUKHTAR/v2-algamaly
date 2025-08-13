@@ -1,0 +1,180 @@
+<head>
+    <meta charset="utf-8">
+    <title>
+        <%=title%>
+    </title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="سفر, حجز تذاكر, تأشيرات, حج وعمرة" name="keywords">
+    <meta content="الجملى تراڤيل - وكالة سفر متميزة تقدم خدمات حجز التذاكر والتأشيرات والحج والعمرة" name="description">
+    <link rel="icon" href="/img/snapedit_1723081495665.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .nav-link i.fas.fa-bell {
+            font-size: 1.2rem;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 23px;
+            left: -22px;
+            background-color: #06A3DA;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 6px 9px;
+            border-radius: 15%;
+            line-height: 1;
+        }
+
+        .notifications-menu {
+            width: 340px;
+            max-height: 380px;
+            overflow-y: auto;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            padding: 0;
+            border: none;
+        }
+
+        .notifications-menu {
+            max-height: 300px;
+            overflow-y: auto;
+            width: 320px;
+            padding: 0;
+        }
+
+        .notifications-menu li {
+            padding: 10px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            background: #fff;
+            transition: background 0.2s ease;
+        }
+
+        .notifications-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .notifications-menu li:hover {
+            background: #f9f9f9;
+        }
+
+        .notifications-menu strong {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .notifications-menu small {
+            color: #888;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .notifications-menu span {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .notifications-menu .dropdown-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 15px;
+            border-bottom: 1px solid #f1f1f1;
+            transition: background 0.2s ease, transform 0.2s ease;
+            white-space: normal;
+        }
+
+        .notifications-menu .dropdown-item::before {
+            content: "🔔";
+            flex-shrink: 0;
+        }
+
+        .notifications-menu .dropdown-item:hover {
+            background-color: #f9fafb;
+            transform: translateX(-2px);
+        }
+
+        .notifications-menu .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .notifications-menu .unread {
+            background-color: #f0f7ff;
+            font-weight: bold;
+        }
+
+        .notifications-menu::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .notifications-menu::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .notifications-menu::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+
+        .notifications-empty {
+            padding: 25px 15px;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notifications-empty i {
+            font-size: 28px;
+            color: #ccc;
+        }
+
+        @media (max-width: 576px) {
+            .notification-badge {
+                top: 9px;
+                left: 288px;
+                font-size: 0.9rem;
+                padding: 5px 6px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .notification-badge {
+                font-size: 0.9rem;
+                padding: 5px 8px;
+            }
+        }
+        .admin-sidebar {
+    border: 1px solid rgba(0, 0, 0, 0.1); 
+    border-radius: 8px; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); 
+    background-color: transparent; 
+}
+
+.admin-sidebar .nav-linkk {
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-sidebar .nav-linkk:hover {
+    background-color: rgba(0, 0, 0, 0.05); 
+    transform: translateX(-2px); 
+}
+    </style>
+</head>

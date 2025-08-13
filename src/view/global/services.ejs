@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<%- include("../partial/global/head.ejs")%>
+
+    <body>
+        <div class="container-xxl bg-white p-0">
+            <!-- Spinner Start -->
+            <div id="spinner"
+                class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+                <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="sr-only">جاري التحميل...</span>
+                </div>
+            </div>
+            <%- include("../partial/global/nav.ejs")%>
+                <section class="page-header">
+                    <div class="container">
+                        <h1>خدماتنا المتميزة</h1>
+                        <p>نقدم مجموعة شاملة من الخدمات السياحية لضمان رحلتك المثالية</p>
+                    </div>
+                </section>
+                <section class="py-5">
+                    <div class="container">
+                        <div class="row g-4">
+                            <div class="col-lg-4 col-md-6">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-plane"></i>
+                                    </div>
+                                    <h4>حجز تذاكر طيران</h4>
+                                    <p>حجز تذاكر طيران إلى كافة الوجهات العالمية بأسعار تنافسية وخدمة متميزة</p>
+                                    <ul class="service-features">
+                                        <li>أسعار تنافسية</li>
+                                        <li>وجهات عالمية</li>
+                                        <li>حجز فوري</li>
+                                        <li>دعم 24/7</li>
+                                    </ul>
+                                    <a href="/api/v1/public/contact/#applicant" class="btn btn-primary mt-3">احجز
+                                        الآن</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-passport"></i>
+                                    </div>
+                                    <h4>تأشيرات سفر</h4>
+                                    <p>خدمات تأشيرات شاملة ومساعدة في إجراءات السفر لجميع الدول</p>
+                                    <ul class="service-features">
+                                        <li>تأشيرات سياحية</li>
+                                        <li>تأشيرات عمل</li>
+                                        <li>تأشيرات دراسية</li>
+                                        <li>متابعة الإجراءات</li>
+                                    </ul>
+                                    <a href="/api/v1/public/contact/#applicant" class="btn btn-primary mt-3">اطلب
+                                        تأشيرة</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-kaaba"></i>
+                                    </div>
+                                    <h4>حج وعمرة</h4>
+                                    <p>خدمات حج وعمرة متميزة مع أفضل البرامج والخدمات</p>
+                                    <ul class="service-features">
+                                        <li>برامج حج شاملة</li>
+                                        <li>عمرة رمضان</li>
+                                        <li>عمرة العيد</li>
+                                        <li>خدمات VIP</li>
+                                    </ul>
+                                    <a href="/api/v1/public/contact/#applicant" class="btn btn-primary mt-3">احجز
+                                        رحلة</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-map-marked-alt"></i>
+                                    </div>
+                                    <h4>سياحة داخلية</h4>
+                                    <p>جولات سياحية داخلية لمختلف المدن المصرية مع أفضل المرشدين</p>
+                                    <ul class="service-features">
+                                        <li>جولات القاهرة</li>
+                                        <li>زيارة الأقصر</li>
+                                        <li>رحلة أسوان</li>
+                                        <li>سياحة الساحل</li>
+                                    </ul>
+                                    <a href="/api/v1/public/contact/#applicant" class="btn btn-primary mt-3">احجز
+                                        جولة</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-globe-americas"></i>
+                                    </div>
+                                    <h4>سياحة خارجية</h4>
+                                    <p>رحلات سياحية خارجية إلى أجمل الوجهات العالمية</p>
+                                    <ul class="service-features">
+                                        <li>أوروبا</li>
+                                        <li>آسيا</li>
+                                        <li>أمريكا</li>
+                                        <li>أفريقيا</li>
+                                    </ul>
+                                    <a href="/api/v1/public/contact/#applicant" class="btn btn-primary mt-3">اكتشف
+                                        العالم</a>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-hotel"></i>
+                                    </div>
+                                    <h4>حجز فنادق</h4>
+                                    <p>حجز فنادق فاخرة في جميع أنحاء العالم بأسعار مميزة</p>
+                                    <ul class="service-features">
+                                        <li>فنادق 5 نجوم</li>
+                                        <li>فنادق اقتصادية</li>
+                                        <li>شقق فندقية</li>
+                                        <li>منتجعات سياحية</li>
+                                    </ul>
+                                    <a href="/api/v1/public/contact/#applicant" class="btn btn-primary mt-3">احجز
+                                        فندق</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="py-5 bg-light">
+                    <div class="container">
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold mb-3">الوجهات الشائعة</h2>
+                            <p class="text-muted">اكتشف أجمل الوجهات السياحية معنا</p>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-lg-3 col-md-6">
+                                <div class="destination-card">
+                                    <div class="destination-image">
+                                        <img src="/img/q.jpg" alt="قطر">
+                                    </div>
+                                    <div class="destination-content">
+                                        <h5>قطر - الدوحة</h5>
+                                        <p>اكتشف عاصمة قطر وتمتع بالثقافة العربية الأصيلة</p>
+                                        <div class="price">ابتداءً من 2500 ج.م</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="destination-card">
+                                    <div class="destination-image">
+                                        <img src="/img/s.jpg" alt="السعودية">
+                                    </div>
+                                    <div class="destination-content">
+                                        <h5>السعودية - مكة المكرمة</h5>
+                                        <p>أداء مناسك الحج والعمرة في أقدس الأماكن</p>
+                                        <div class="price">ابتداءً من 3500 ج.م</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="destination-card">
+                                    <div class="destination-image">
+                                        <img src="/img/turkeya.jpg" alt="تركيا">
+                                    </div>
+                                    <div class="destination-content">
+                                        <h5>تركيا - إسطنبول</h5>
+                                        <p>اكتشف جمال إسطنبول وثقافتها المتنوعة</p>
+                                        <div class="price">ابتداءً من 4000 ج.م</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <div class="destination-card">
+                                    <div class="destination-image">
+                                        <img src="/img/e.jpg" alt="الإمارات">
+                                    </div>
+                                    <div class="destination-content">
+                                        <h5>الإمارات - دبي</h5>
+                                        <p>تجربة فريدة في مدينة المستقبل</p>
+                                        <div class="price">ابتداءً من 3000 ج.م</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="cta-section">
+                    <div class="container">
+                        <h2>مستعد لرحلة لا تُنسى؟</h2>
+                        <p>تواصل معنا الآن واحصل على أفضل العروض والخصومات</p>
+                        <a href="/api/v1/public/contact/#applicant" class="btn btn-light">تواصل معنا</a>
+                    </div>
+                </section>
+                <%- include("../partial/global/footer.ejs")%>
+        </div>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="/js/main.js"></script>
+        <%- include("../partial/global/foot.ejs")%>
+    </body>
+
+</html>

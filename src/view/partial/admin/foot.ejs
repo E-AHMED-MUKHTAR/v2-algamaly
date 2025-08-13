@@ -1,0 +1,58 @@
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const allLinks = document.querySelectorAll(".navbar-nav a");
+        const currentPath = window.location.pathname;
+        allLinks.forEach(link => {
+            const linkPath = link.getAttribute("href");
+            if (linkPath && currentPath.startsWith(linkPath)) {
+                allLinks.forEach(l => l.classList.remove("active"));
+                link.classList.add("active");
+                const dropdownParent = link.closest(".dropdown");
+                if (dropdownParent) {
+                    const dropdownToggle = dropdownParent.querySelector(".dropdown-toggle");
+                    if (dropdownToggle) {
+                        dropdownToggle.classList.add("active");
+                    }
+                }
+            }
+        });
+    });
+    function loadNotifications() {
+        fetch('/api/v1/admin/notifications')
+            .then(res => res.json())
+            .then(data => {
+                const notifCountEl = document.getElementById('notifCount');
+                const notifListEl = document.getElementById('notifList');
+                notifCountEl.textContent = data.count;
+                notifListEl.innerHTML = '';
+                if (data.notifications.length === 0) {
+                    notifListEl.innerHTML = '<li class="text-center text-muted">لا توجد إشعارات</li>';
+                    return;
+                }
+                data.notifications.forEach(notif => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                    <strong>${notif.subject}</strong>
+                    <small class="text-muted">${notif.fullName} - ${new Date(notif.createdAt).toLocaleString()}</small>
+                    <span>${notif.message}</span>
+                `;
+                    notifListEl.appendChild(li);
+                });
+            })
+            .catch(err => console.error(err));
+    }
+    setInterval(loadNotifications, 30000);
+    loadNotifications();
+    document.getElementById('notifDropdown').addEventListener('click', () => {
+        fetch('/api/v1/admin/notifications')
+            .then(res => res.json())
+            .then(data => {
+                data.notifications.forEach(notif => {
+                    if (!notif.isRead) {
+                        fetch(`/api/v1/admin/notifications/${notif._id}/read`, { method: 'PATCH' });
+                    }
+                });
+                document.getElementById('notifCount').textContent = '0';
+            });
+    });
+</script>

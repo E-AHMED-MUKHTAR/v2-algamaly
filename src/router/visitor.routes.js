@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const visitorController = require('../controller/visitor.controller');
+router.get('/homepage', visitorController.homepage);
+router.get('/services', visitorController.services);
+router.get('/about', visitorController.about);
+router.get('/contact', visitorController.contact);
+router.post('/track-session', express.json(), visitorController.trackSession);
+router.get('/dashboard', visitorController.getAllVisitors);
+module.exports = router;

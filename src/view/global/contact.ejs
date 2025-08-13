@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<%- include("../partial/global/head.ejs")%>
+
+    <body>
+        <div class="container-xxl bg-white p-0">
+            <div id="spinner"
+                class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+                <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="sr-only">جاري التحميل...</span>
+                </div>
+            </div>
+            <%- include("../partial/global/nav.ejs")%>
+                <section class="page-header">
+                    <div class="container">
+                        <h1>اتصل بنا</h1>
+                        <p>نحن هنا لمساعدتك في تحقيق رحلتك المثالية</p>
+                    </div>
+                </section>
+                <section class="contact-section">
+                    <div class="container">
+                        <div class="row g-4 mb-5">
+                            <div class="col-lg-4 col-md-6">
+                                <div class="contact-info-card">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <h4>العنوان</h4>
+                                    <p><a href="https://maps.app.goo.gl/Hwu3p8KtbM6Q1ZTp9" target="_blank">المنيا - طريق
+                                            تلة - مقابل الشارع الجديد - برج الكردي - الدور الثاني </a></p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="contact-info-card" dir="ltr">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <h4>الهاتف</h4>
+                                    <p><a href="tel:+201110317808">+20 111 031 7808</a></p>
+                                    <p><a href="tel:+201013261714">+20 101 326 1714</a></p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="contact-info-card">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <h4>البريد الإلكتروني</h4>
+                                    <p><a href="mailto:hozifaalgazwy@gmail.com">hozifaalgazwy@gmail.com</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="applicant">
+                            <div class="col-12 col-md-6"></div>
+                            <div class="col-lg-8">
+                                <div class="contact-form">
+                                    <h3>أرسل لنا رسالة</h3>
+                                    <form id="newApplicant">
+                                        <div class="row">
+                                            <div class="form-group">
+                                                <label for="fullName">الاسم </label>
+                                                <input type="text" id="fullName" name="fullName" class="form-control"
+                                                    placeholder="أدخل اسمك الكامل">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="email">البريد الإلكتروني</label>
+                                                    <input type="email" id="email" name="email" class="form-control"
+                                                        placeholder="أدخل بريدك الإلكتروني">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="phone">رقم الهاتف</label>
+                                                    <input type="tel" id="phone" name="phone" class="form-control"
+                                                        placeholder="أدخل رقم هاتفك">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group w-100">
+                                            <label for="subject">الموضوع</label>
+                                            <select id="subject" name="subject" class="form-control w-100">
+                                                <option value="">اختر الموضوع</option>
+                                                <option value="حجز تذاكر">حجز تذاكر طيران</option>
+                                                <option value="تأشيرات">تأشيرات سفر</option>
+                                                <option value="حج وعمرة">حج وعمرة</option>
+                                                <option value="سياحة">سياحة داخلية/خارجية</option>
+                                                <option value="استفسار">استفسار عام</option>
+                                                <option value="شكوى">شكوى</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="message">الرسالة</label>
+                                            <textarea id="message" name="message" class="form-control"
+                                                placeholder="اكتب رسالتك هنا..."></textarea>
+                                        </div>
+                                        <button type="submit" id="submitBtn2" class="btn btn-primary">
+                                            <i class="fas fa-paper-plane me-2"></i>
+                                            إرسال الرسالة
+                                        </button>
+                                        <div class="loading" id="loading">
+                                            <div class="spinner"></div>
+                                            <p>تتم المعالجه...</p>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div id="responseModal" class="modal">
+                                <div class="modal-content">
+                                    <span class="close">&times;</span>
+                                    <div class="modal-icon" id="modalIcon">ℹ</div>
+                                    <h2 id="modalTitle">Response</h2>
+                                    <p id="modalMessage">Message content</p>
+                                    <button class="btn" id="modalBtn">OK</button>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="working-hours">
+                                    <h4>ساعات العمل</h4>
+                                    <div class="hours-item">
+                                        <span class="day">الأحد - الخميس</span>
+                                        <span class="time">9:00 ص - 6:00 م</span>
+                                    </div>
+                                    <div class="hours-item">
+                                        <span class="day">السبت</span>
+                                        <span class="time">9:00 ص - 2:00 م</span>
+                                    </div>
+                                    <div class="hours-item">
+                                        <span class="day">الجمعة</span>
+                                        <span class="time">مغلق</span>
+                                    </div>
+                                    <div class="social-links">
+                                        <h5 class="mb-3">تابعنا على</h5>
+                                        <a href="https://www.facebook.com/profile.php?id=61559950176715" title="فيسبوك"
+                                            target="_blank"><i class="fab fa-facebook-f"></i></a>
+                                        <a href="https://wa.me/+201013261714" title="واتساب" target="_blank"><i
+                                                class="fab fa-whatsapp"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <section class="map-section">
+                            <div class="container">
+                                <div class="text-center mb-5">
+                                    <h2 class="fw-bold mb-3">موقعنا</h2>
+                                    <p class="text-muted">يمكنك زيارة مكتبنا أو التواصل معنا عبر الخريطة</p>
+                                </div>
+                                <div class="map-container">
+                                    <iframe
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d623.5127661311973!2d30.75210783639478!3d28.08714350400017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145b25f4c380d741%3A0xcf7231065179e0a!2z2YXYsdin2KrYqCDZiNmF2YHYsdmI2LTYp9iqINmE2KfZitmBINmF2KfYqtix2YrYsw!5e1!3m2!1sar!2seg!4v1754611388063!5m2!1sar!2seg"
+                                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                            </div>
+                        </section>
+                        <%- include("../partial/global/footer.ejs")%>
+                            <a href="#" class="back-to-top" id="backToTop">
+                                <i class="bi bi-arrow-up"></i>
+                            </a>
+                    </div>
+                    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+                    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+                    <script src="/js/main.js"></script>
+
+                    <%- include("../partial/global/foot.ejs")%>
+                        <script>
+                            document.getElementById('newApplicant').addEventListener('submit', async (e) => {
+                                e.preventDefault();
+
+                                const fullName = document.getElementById('fullName').value;
+                                const email = document.getElementById('email').value;
+                                const phone = document.getElementById('phone').value;
+                                const subject = document.getElementById('subject').value;
+                                const message = document.getElementById('message').value;
+
+                                const submitBtn2 = document.getElementById('submitBtn2');
+                                const loading = document.getElementById('loading');
+                                if (!fullName || !email || !phone || !subject || !message) {
+                                    showModal('error', 'يرجى إدخال جميع الحقول');
+                                    return;
+                                }
+                                submitBtn2.disabled = true;
+                                loading.style.display = 'block';
+                                try {
+                                    const response3 = await fetch('/api/v1/auth/new-application', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                        },
+                                        body: JSON.stringify({ fullName, email, phone, subject, message })
+                                    });
+                                    const data = await response3.json();
+                                    if (data.success) {
+                                        showModal('success', 'تم تقديم طلبك بنجاح. سوف تتلقى تواصل منا قريباً.');
+                                    } else {
+                                        showModal('error', data.message);
+                                    }
+                                } catch (error) {
+                                    showModal('error', 'حدث خطأ في الشبكة. يرجى المحاولة مرة أخرى.');
+                                } finally {
+                                    submitBtn2.disabled = false;
+                                    loading.style.display = 'none';
+                                }
+                            });
+                        </script>
+    </body>
+
+</html>

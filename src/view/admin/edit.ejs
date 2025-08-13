@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<%- include("../partial/admin/head.ejs")%>
+
+    <body>
+        <div class="container-xxl bg-white p-0">
+            <%- include("../partial/admin/nav.ejs")%>
+                <div class="container-fluid">
+                    <div class="row">
+                        <!-- Sidebar -->
+                        <div class="col-md-3 col-lg-2 px-0">
+                            <div class="admin-sidebar p-3">
+                                <div class="text-center mb-4">
+                                    <h5 class="mt-2 mb-0">لوحة الإدارة</h5>
+                                </div>
+
+                                <nav class="nav flex-column">
+                                    <a class="nav-linkk active" href="#dashboard" data-bs-toggle="tab">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                        لوحة التحكم
+                                    </a>
+                                    <a class="nav-linkk" href="#messages" data-bs-toggle="tab">
+                                        <i class="fas fa-envelope"></i>
+                                        الرسائل
+                                    </a>
+                                    <a class="nav-linkk" href="#travelers" data-bs-toggle="tab">
+                                        <i class="fas fa-users"></i>
+                                        المسافرين
+                                    </a>
+                                    <a class="nav-linkk" href="#applicants" data-bs-toggle="tab">
+                                        <i class="fas fa-user-plus"></i>
+                                        مقدمي الطلبات
+                                    </a>
+                                
+                                    <a class="nav-linkk" href="#settings" data-bs-toggle="tab">
+                                        <i class="fas fa-cog"></i>
+                                        الإعدادات
+                                    </a>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="col-md-9 col-lg-10 p-4">
+                            <div class="tab-content">
+
+                                <!-- dashboard Tab -->
+                                <div class="tab-pane fade show active" id="dashboard">
+                                    <h2 class="mb-4">لوحة التحكم</h2>
+                                    <section class="py-5">
+                                        <div class="container">
+                                            <div class="row g-4 justify-content-center">
+                                                <div class="col-12 col-sm-6 col-lg-3">
+                                                    <div class="card dashboard-card text-center shadow-sm border-0">
+                                                        <div class="card-body">
+                                                            <div class="dashboard-icon mb-2 text-primary"><i
+                                                                    class="fas fa-user-tie"></i></div>
+                                                            <h5 class="card-title">عدد المقدمين</h5>
+                                                            <p class="display-6 fw-bold" id="applicants-count">
+                                                                <%= stats.introducers %>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6 col-lg-3">
+                                                    <div class="card dashboard-card text-center shadow-sm border-0">
+                                                        <div class="card-body">
+                                                            <div class="dashboard-icon mb-2 text-success"><i
+                                                                    class="fas fa-plane"></i></div>
+                                                            <h5 class="card-title">عدد الرحلات</h5>
+                                                            <p class="display-6 fw-bold" id="trips-count">
+                                                                <%= stats.trips %>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6 col-lg-3">
+                                                    <div class="card dashboard-card text-center shadow-sm border-0">
+                                                        <div class="card-body">
+                                                            <div class="dashboard-icon mb-2 text-warning"><i
+                                                                    class="fas fa-users"></i></div>
+                                                            <h5 class="card-title">عدد المسافرين</h5>
+                                                            <p class="display-6 fw-bold" id="travelers-count">
+                                                                <%= stats.travelers %>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6 col-lg-3">
+                                                    <div class="card dashboard-card text-center shadow-sm border-0">
+                                                        <div class="card-body">
+                                                            <div class="dashboard-icon mb-2 text-danger"><i
+                                                                    class="fas fa-globe"></i></div>
+                                                            <h5 class="card-title">عدد الوجهات</h5>
+                                                            <p class="display-6 fw-bold" id="countries-count">
+                                                                <%= stats.directions %>
+
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6 col-lg-3">
+                                                    <div class="card dashboard-card text-center shadow-sm border-0">
+                                                        <div class="card-body">
+                                                            <div class="dashboard-icon mb-2 text-info"><i
+                                                                    class="fas fa-eye"></i></div>
+                                                            <h5 class="card-title">عدد زوار الموقع</h5>
+                                                            <p class="display-6 fw-bold" id="visitors-count">
+                                                                <%= stats.uniqueVisitors %>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-6 col-lg-3">
+                                                    <div class="card dashboard-card text-center shadow-sm border-0">
+                                                        <div class="card-body">
+                                                            <div class="dashboard-icon mb-2 text-secondary"><i
+                                                                    class="fas fa-envelope"></i></div>
+                                                            <h5 class="card-title">عدد الرسائل الجديدة</h5>
+                                                            <p class="display-6 fw-bold" id="messages-count">
+                                                                <%= stats.totalMessages %>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- Messages Tab -->
+                                <div class="tab-pane fade" id="messages">
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <h3>الرسائل الواردة</h3>
+
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>الاسم</th>
+                                                    <th>البريد الإلكتروني</th>
+                                                    <th>الهاتف</th>
+                                                    <th>الموضوع</th>
+                                                    <th>الرساله</th>
+                                                    <th>التاريخ</th>
+                                                    <th>الحالة</th>
+                                                    <th>الإجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <% notifications.forEach(n=> { %>
+                                                    <tr>
+                                                        <td>
+                                                            <%= n.fullName %>
+                                                        </td>
+                                                        <td>
+                                                            <%= n.email %>
+                                                        </td>
+                                                        <td>
+                                                            <%= n.phone %>
+                                                        </td>
+                                                        <td>
+                                                            <%= n.subject %>
+                                                        </td>
+                                                        <td>
+                                                            <%= n.message %>
+                                                        </td>
+                                                        <td>
+                                                            <%= n.createdAt.toISOString().split('T')[0] %>
+                                                        </td>
+                                                        <td><span class="badge bg-warning">
+                                                                <%= n.isRead ? "مقروء" : "جديد" %>
+                                                            </span></td>
+                                                        <td>
+                                                            <form
+                                                                action="/api/v1/admin/notifications/<%= n._id %>/read?_method=PATCH"
+                                                                method="POST" style="display:inline;">
+                                                                <button type="submit" class="btn btn-sm btn-action">جعله
+                                                                    مقروء</button>
+                                                            </form>
+                                                            <form
+                                                                action="/api/v1/admin/notifications/<%=n._id %>/delete?_method=delete"
+                                                                method="POST" style="display:inline;">
+                                                                <button type="submit"
+                                                                    class="btn btn-sm btn-action">حذف</button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
+                                                    <% }) %>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Travelers Tab -->
+                                <div class="tab-pane fade" id="travelers">
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <h3>إدارة المسافرين</h3>
+                                    </div>
+                                    <div class="d-flex justify-content-end mb-3">
+                                        <input type="text" id="searchInput" class="form-control search-input"
+                                            placeholder="ابحث...">
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>الرحلة</th>
+                                                    <th>الاسم</th>
+                                                    <th>رقم الجواز</th>
+                                                    <th>اسم الوكيل</th>
+                                                    <th>الوجهة</th>
+                                                    <th>رقم الهاتف</th>
+                                                    <th>الحالة</th>
+                                                    <th>ملاحظات</th>
+                                                    <th>إجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="dataTable">
+                                                <% subscriptionsList.forEach( (n)=> { %>
+                                                    <tr>
+                                                        <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; "
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target='#travelModal<%= n._id %>'>
+                                                            <%= n.travelDetails %>
+
+                                                        </td>
+                                                        <!-- Travel Details Modal -->
+                                                        <div class="modal fade" id='travelModal<%= n._id %>'
+                                                            tabindex="-1" aria-hidden="true">
+                                                            <div class="modal-dialog modal-dialog-centered modal-lg">
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        <h5 class="modal-title">تفاصيل الرحلة</h5>
+                                                                        <button type="button" class="btn-close"
+                                                                            data-bs-dismiss="modal"></button>
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        <h4>اسم الرحله</h4>
+                                                                        <%= n.travelDetails %>
+                                                                            <h4>اسم المسافر</h4>
+                                                                            <%= n.name %>
+                                                                                <h4>اسم الوكيل</h4>
+                                                                                <%= n.directorName %>
+                                                                                    <h4>رقم جواز السفر</h4>
+                                                                                    <%= n.passportId %>
+                                                                                        <h4>الوجهة</h4>
+                                                                                        <%= n.direction %>
+                                                                                            <h4>رقم الهاتف</h4>
+                                                                                            <%= n.phoneNumber %>
+                                                                    </div>
+                                                                    <div class="modal-footer">
+                                                                        <button type="button" class="btn btn-secondary"
+                                                                            data-bs-dismiss="modal">إغلاق</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <td style="cursor: pointer;" data-bs-toggle="modal"
+                                                            data-bs-target='#travelModal<%= n._id %>'>
+                                                            <%= n.name %>
+                                                        </td>
+                                                        <td style="cursor: pointer;" data-bs-toggle="modal"
+                                                            data-bs-target='#travelModal<%= n._id %>'>
+                                                            <%= n.passportId %>
+                                                        </td>
+                                                        <td style="cursor: pointer;" data-bs-toggle="modal"
+                                                            data-bs-target='#travelModal<%= n._id %>'>
+                                                            <%= n.directorName %>
+                                                        </td>
+                                                        <td style="cursor: pointer;" data-bs-toggle="modal"
+                                                            data-bs-target='#travelModal<%= n._id %>'>
+                                                            <%= n.direction %>
+                                                        </td>
+                                                        <td style="cursor: pointer;" data-bs-toggle="modal"
+                                                            data-bs-target='#travelModal<%= n._id %>'>
+                                                            <%= n.phoneNumber %>
+                                                        </td>
+                                                        <td style="cursor: pointer;" data-bs-toggle="modal"
+                                                            data-bs-target='#travelModal<%= n._id %>'>
+                                                            <%= n.status %>
+                                                        </td>
+                                                        <td style="cursor: pointer;" data-bs-toggle="modal"
+                                                            data-bs-target='#travelModal<%= n._id %>'>
+                                                            <%= n.notes %>
+
+                                                        </td>
+                                                        <td>
+                                                            <button class="btn btn-sm btn-action btn-edit"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#editModal<%= n._id %>">تعديل</button>
+                                                            <!-- model  -->
+                                                            <div class="modal fade" id="editModal<%= n._id %>"
+                                                                tabindex="-1" aria-hidden="true">
+                                                                <div
+                                                                    class="modal-dialog modal-dialog-centered modal-lg">
+                                                                    <div class="modal-content">
+                                                                        <form
+                                                                            action="/api/v1/admin/update-traveler/<%= n.travelId %>/<%= n._id %>"
+                                                                            method="POST">
+                                                                            <div class="modal-header">
+                                                                                <h5 class="modal-title">تعديل بيانات
+                                                                                    المسافر</h5>
+                                                                                <button type="button" class="btn-close"
+                                                                                    data-bs-dismiss="modal"></button>
+                                                                            </div>
+                                                                            <div class="modal-body">
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">اسم
+                                                                                        الرحلة</label>
+                                                                                    <input type="text"
+                                                                                        name="travel_details"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.travelDetails %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">اسم
+                                                                                        المسافر</label>
+                                                                                    <input type="text" name="name"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.name %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">اسم
+                                                                                        الوكيل</label>
+                                                                                    <input type="text"
+                                                                                        name="directorName"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.directorName %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">رقم جواز
+                                                                                        السفر</label>
+                                                                                    <input type="text" name="passportId"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.passportId %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label
+                                                                                        class="form-label">الوجهة</label>
+                                                                                    <input type="text" name="direction"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.direction %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">رقم
+                                                                                        الهاتف</label>
+                                                                                    <input type="text"
+                                                                                        name="phoneNumber"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.phoneNumber %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label
+                                                                                        class="form-label">الحالة</label>
+                                                                                    <input type="text" name="status"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.status %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">
+                                                                                        ملاحظات</label>
+                                                                                    <input type="text" name="notes"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.notes %>">
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="modal-footer">
+                                                                                <button type="submit"
+                                                                                    class="btn btn-primary">حفظ</button>
+                                                                                <button type="button"
+                                                                                    class="btn btn-secondary"
+                                                                                    data-bs-dismiss="modal">إلغاء</button>
+                                                                            </div>
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <!-- end model -->
+                                                            <form
+                                                                action="/api/v1/admin/traveler/<%=n._id %>/delete?_method=delete"
+                                                                method="POST" style="display:inline;">
+                                                                <button type="submit"
+                                                                    class="btn btn-sm btn-action">حذف</button>
+                                                            </form>
+
+                                                        </td>
+                                                    </tr>
+
+                                                    <% }) %>
+                                            </tbody>
+
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Applicants Tab -->
+
+                                <div class="tab-pane fade" id="applicants">
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <h3>إدارة مقدمي الطلبات</h3>
+                                    </div>
+                                    <div class="d-flex justify-content-end mb-3">
+                                        <input type="text" id="searchInput2" class="form-control search-input"
+                                            placeholder="ابحث...">
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead class="table-dark">
+                                                <tr>
+                                                    <th>الاسم</th>
+                                                    <th>اسم الوكيل</th>
+                                                    <th>الوجهة</th>
+                                                    <th>رقم الهاتف</th>
+                                                    <th>تاريخ التقديم</th>
+                                                    <th>الحالة</th>
+                                                    <th>ملاحظات</th>
+                                                    <th>الإجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="dataTable2">
+                                                <% introducersList.forEach(n=> { %>
+                                                    <tr>
+                                                        <td>
+                                                            <%= n.introducerName %>
+                                                        </td>
+                                                        <td>
+                                                            <%= n.directorName %>
+                                                        </td>
+                                                        <td>
+                                                            <%= n.direction %>
+                                                        </td>
+                                                        <td>
+                                                            <%= n.phoneNumber %>
+                                                        </td>
+
+                                                        <td>
+                                                            <%= n.date ? n.date.toISOString().split('T')[0] : '' %>
+                                                        </td>
+
+                                                        <td>
+                                                            <%= n.status %>
+                                                        </td>
+                                                        <td>
+                                                            <%= n.notes %>
+                                                        </td>
+                                                        <td>
+                                                            <button class="btn btn-sm btn-action btn-edit"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#editModal2<%= n._id %>">تعديل</button>
+                                                            <!--  -->
+                                                            <div class="modal fade" id="editModal2<%= n._id %>"
+                                                                tabindex="-1" aria-hidden="true">
+                                                                <div
+                                                                    class="modal-dialog modal-dialog-centered modal-lg">
+                                                                    <div class="modal-content">
+                                                                        <form
+                                                                            action="/api/v1/admin/update-introducer/<%= n.tripId %>/<%= n.introducerId  %>"
+                                                                            method="POST">
+                                                                            <div class="modal-header">
+                                                                                <h5 class="modal-title">تعديل بيانات
+                                                                                    المقدم</h5>
+                                                                                <button type="button" class="btn-close"
+                                                                                    data-bs-dismiss="modal"></button>
+                                                                            </div>
+                                                                            <div class="modal-body">
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">اسم
+                                                                                        المقدم</label>
+                                                                                    <input type="text" name="name"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.introducerName %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">اسم
+                                                                                        الوكيل</label>
+                                                                                    <input type="text"
+                                                                                        name="directorName"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.directorName %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label
+                                                                                        class="form-label">الوجهة</label>
+                                                                                    <input type="text" name="direction"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.direction %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">رقم
+                                                                                        الهاتف</label>
+                                                                                    <input type="text"
+                                                                                        name="phoneNumber"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.phoneNumber %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label
+                                                                                        class="form-label">الحالة</label>
+                                                                                    <input type="text" name="status"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.status %>">
+                                                                                </div>
+                                                                                <div class="mb-3">
+                                                                                    <label class="form-label">
+                                                                                        ملاحظات</label>
+                                                                                    <input type="text" name="notes"
+                                                                                        class="form-control"
+                                                                                        value="<%= n.notes %>">
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="modal-footer">
+                                                                                <button type="submit"
+                                                                                    class="btn btn-primary">حفظ</button>
+                                                                                <button type="button"
+                                                                                    class="btn btn-secondary"
+                                                                                    data-bs-dismiss="modal">إلغاء</button>
+                                                                            </div>
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <!--  -->
+                                                            <form
+                                                                action="/api/v1/admin/introducer/<%=n.introducerId %>/delete?_method=delete"
+                                                                method="POST" style="display:inline;">
+                                                                <button type="submit"
+                                                                    class="btn btn-sm btn-action">حذف</button>
+                                                            </form>
+                                                        </td>
+                                                    </tr>
+                                                    <% }) %>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Settings Tab -->
+                                <div class="tab-pane fade" id="settings">
+                                    <h3>الإعدادات</h3>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <div class="card-header">
+                                                    <h5>إعدادات الموقع</h5>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">اسم الشركة</label>
+                                                        <input type="text" class="form-control" value="الجملى تراڤيل">
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label">البريد الإلكتروني</label>
+                                                        <input type="email" class="form-control"
+                                                            value="hozifaalgazwy@gmail.com">
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label">رقم الهاتف</label>
+                                                        <input type="tel" class="form-control" value="+20 111 031 7808">
+                                                    </div>
+                                                    <button class="btn">حفظ التغييرات</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <%- include("../partial/admin/footer.ejs")%>
+        </div>
+        <!-- JavaScript Libraries -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            // Simple tab switching without jQuery        
+            document.addEventListener('DOMContentLoaded', function () {
+                const navLinks = document.querySelectorAll('.nav-linkk');
+                const tabPanes = document.querySelectorAll('.tab-pane');
+                function activateTab(targetId) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    tabPanes.forEach(p => p.classList.remove('show', 'active'));
+                    const targetLink = document.querySelector(`.nav-linkk[href="#${targetId}"]`);
+                    const targetPane = document.getElementById(targetId);
+                    if (targetLink) targetLink.classList.add('active');
+                    if (targetPane) targetPane.classList.add('show', 'active');
+                }
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').substring(1);
+                        activateTab(targetId);
+                        history.replaceState(null, null, `#${targetId}`);
+                    });
+                });
+                if (window.location.hash) {
+                    const targetId = window.location.hash.substring(1);
+                    activateTab(targetId);
+                }
+            });
+
+
+            document.getElementById('searchInput').addEventListener('keyup', function () {
+                var value = this.value.toLowerCase();
+                var rows = document.querySelectorAll('#dataTable tr');
+                rows.forEach(function (row) {
+                    var text = row.textContent.toLowerCase();
+                    row.style.display = text.indexOf(value) > -1 ? '' : 'none';
+                });
+            });
+            document.getElementById('searchInput2').addEventListener('keyup', function () {
+                var value = this.value.toLowerCase();
+                var rows = document.querySelectorAll('#dataTable2 tr');
+                rows.forEach(function (row) {
+                    var text = row.textContent.toLowerCase();
+                    row.style.display = text.indexOf(value) > -1 ? '' : 'none';
+                });
+            });
+
+        </script>
+
+        <%- include("../partial/admin/foot.ejs")%>
+
+
+    </body>
+
+</html>

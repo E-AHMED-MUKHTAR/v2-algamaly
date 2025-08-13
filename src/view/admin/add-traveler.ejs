@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<%- include("../partial/admin/head.ejs")%>
+
+    <body>
+        <div class="container-xxl bg-white p-0">
+            <%- include("../partial/admin/nav.ejs")%>
+                <div class="container form-container bg-white rounded-4 shadow p-4">
+                    <h2 class="mb-4 fw-bold text-center">إضافة مسافر جديد</h2>
+                    <form id="addTravelerForm">
+                        <div class="mb-3">
+                            <label for="travel_details" class="form-label">تفاصيل الرحلة</label>
+                            <input id="travel_details" name="travel_details" type="text" class="form-control"
+                                placeholder="تفاصيل الرحلة " required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" id="searchName" name="name"
+                                placeholder="ادخل الاسم الكامل" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="passportId" class="form-label">رقم الجواز</label>
+                            <input type="text" class="form-control" name="passportId" id="passportId"
+                                placeholder="ادخل رقم الجواز" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="directorName" class="form-label">اسم الوكيل</label>
+                            <input type="text" class="form-control" name="directorName" id="directorName"
+                                placeholder="ادخل اسم الوكيل" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="direction" class="form-label"> الوجهة</label>
+                            <input type="text" class="form-control" name="direction" id="direction"
+                                placeholder="ادخل الوجهة" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phoneNumber" class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-control" name="phoneNumber" id="phoneNumber"
+                                placeholder="ادخل رقم الهاتف" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">ملاحظات</label>
+                            <input type="text" class="form-control" name="notes" id="notes" placeholder="ادخل ملاحظات"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="status" class="form-label">الحالة</label>
+                            <input type="text" class="form-control" name="status" id="status" placeholder="ادخل الحالة"
+                                required>
+                        </div>
+                        <button type="submit" id="submitBtn" class="btn btn-primary w-100">إضافة المسافر</button>
+
+                    </form>
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>تتم المعالجه...</p>
+                    </div>
+                </div>
+                <div id="responseModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <div class="modal-icon" id="modalIcon">ℹ</div>
+                        <h2 id="modalTitle">Response</h2>
+                        <p id="modalMessage">Message content</p>
+                        <button class="btn" id="modalBtn">OK</button>
+                    </div>
+                </div>
+                <%- include("../partial/admin/footer.ejs")%>
+        </div>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <link rel="stylesheet"
+            href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+        <%- include("../partial/admin/foot.ejs")%>
+            <%- include("../partial/Modalfunctionalityform.ejs")%>
+                <script>
+                    $(function () {
+                        $('#travel_details').autocomplete({
+                            source: function (req, res) {
+                                $.ajax({
+                                    url: '/api/v1/admin/autocomplet',
+                                    dataType: "jsonp",
+                                    typy: "GET",
+                                    data: req,
+                                    success: function (data) {
+                                        res(data)
+
+
+                                    },
+                                    error: function (err) {
+                                        console.log(err);
+                                    }
+                                });
+                            },
+                            minLength: 1,
+                            select: function (event, ui) {
+                                if (ui.item) {
+                                    $('#travel_details').text(ui.item.label)
+                                }
+                            }
+                        });
+                    },
+                    )
+                    $(function () {
+                        $('#searchName').autocomplete({
+                            source: function (req, res) {
+                                $.ajax({
+                                    url: "/api/v1/admin/autosuggest/",
+                                    dataType: "jsonp",
+                                    type: "GET",
+                                    data: req,
+                                    success: function (data) {
+                                        res(data);
+                                    },
+                                    error: function (err) {
+                                        console.log("Error:", err);
+                                    }
+                                });
+                            },
+                            minLength: 1,
+                            select: function (event, ui) {
+                                $('#searchName').val(ui.item.value);
+                                $('#directorName').val(ui.item.directorName);
+                                $('#direction').val(ui.item.direction);
+                                $('#status').val(ui.item.status);
+                                $('#phoneNumber').val(ui.item.phoneNumber);
+                                $('#notes').val(ui.item.notes);
+                                return false;
+                            }
+                        });
+                    });
+                    document.getElementById('addTravelerForm').addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const travel_details = document.getElementById('travel_details').value;
+                        const name = document.getElementById('searchName').value;
+                        const passportId = document.getElementById('passportId').value;
+                        const directorName = document.getElementById('directorName').value;
+                        const direction = document.getElementById('direction').value;
+                        const status = document.getElementById('status').value;
+                        const phoneNumber = document.getElementById('phoneNumber').value;
+                        const notes = document.getElementById('notes').value;
+                        const submitBtn = document.getElementById('submitBtn');
+                        const loading = document.getElementById('loading');
+                        if (!travel_details || !name) {
+                            showModal('error', 'خطأ', 'الرجاء ملء جميع الحقول');
+                            return;
+                        }
+                        submitBtn.disabled = true;
+                        loading.style.display = 'block';
+                        try {
+                            const response = await fetch('/api/v1/admin/adding', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ travel_details, name, passportId, directorName, direction, status, phoneNumber, notes })
+                            });
+                            const data = await response.json();
+
+                            if (data.success) {
+                                showModal('success', 'عملية ناجحة', 'تمت الإضافة بنجاح!');
+
+                            } else {
+                                showModal('error', 'خطأ', data.message);
+                            }
+                        } catch (error) {
+                            showModal('error', 'خطأ', 'حدث خطأ في الشبكة');
+                        } finally {
+                            submitBtn.disabled = false;
+                            loading.style.display = 'none';
+                        }
+                    });
+                </script>
+    </body>
+
+</html>
