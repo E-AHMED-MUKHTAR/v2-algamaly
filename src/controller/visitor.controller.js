@@ -35,11 +35,11 @@ const homepage = AsyncHandler(async (req, res) => {
       await visitor.save();
     }
 
-    res.status(200).render('global/index', { title: "Algamaly Travel" });
+    res.status(200).render('global/index', { title: "الجملي لالحاق العماله المصريه بالخارج" });
 
   } catch (err) {
     console.error(err);
-    res.status(500).render('global/index', { title: "Algamaly Travel" });
+    res.status(500).render('global/index', { title: "الجملي لالحاق العماله المصريه بالخارج" });
   }
 });
 const getAllVisitors =AsyncHandler( async (req, res) => {
@@ -47,14 +47,14 @@ const getAllVisitors =AsyncHandler( async (req, res) => {
   res.render('dashboard', { visitors });
 });
 const contact =AsyncHandler( async (req, res) => {
-  res.render('global/contact', { title: "Algamaly Travel" });
+  res.render('global/contact', { title: "الجملي لالحاق العماله المصريه بالخارج" });
 });
 const about =AsyncHandler( async (req, res) => {
-  res.render('global/about', { title: "Algamaly Travel" });
+  res.render('global/about', { title: "الجملي لالحاق العماله المصريه بالخارج" });
 });
 
 const services =AsyncHandler( async (req, res) => {
-  res.render('global/services', { title: "Algamaly Travel" });
+  res.render('global/services', { title: "الجملي لالحاق العماله المصريه بالخارج" });
 });
 
 const trackSession = AsyncHandler ( async (req , res) => {
